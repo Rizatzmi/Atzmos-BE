@@ -12,7 +12,10 @@ load_dotenv()
 
 MODEL_PATH = os.getenv("MODEL_PATH")
 TOKENIZER_PATH = os.getenv("TOKENIZER_PATH")
-MAX_LEN = int(os.getenv("MAX_LEN"))
+max_len = os.getenv("MAX_LEN")
+if max_len is None:
+    raise ValueError("MAX_LEN is not set in environment variables.")
+MAX_LEN = int(max_len)
 ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS").split(",")
 
 # --- Load Model & Tokenizer ---
